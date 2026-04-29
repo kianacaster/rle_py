@@ -3,6 +3,9 @@ import sys
 FILE = ""
 
 def run_length_encoding(string):
+    if len(string) < 1:
+        return 0
+
     count = 1
     rle_string = []
     for i in range(len(string) - 1):
@@ -11,6 +14,7 @@ def run_length_encoding(string):
         else:
             rle_string.append(str(count) + string[i])
             count = 1
+    rle_string.append(str(count) + string[-1])
     return ''.join(rle_string)
 
 
